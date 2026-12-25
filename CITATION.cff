@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "EVM Multi-Chain Gas & USD Cost Estimator MCP Server (10 Chains)"
+message: "If you use this software in research, trading bots, or AI agents, please cite it using this metadata."
+type: software
+authors:
+  - name: "Blix Trade"
+    website: "https://blixtrade.github.io"
+repository-code: "https://github.com/blixtrade/evm-gas-tracker"
+url: "https://blixtrade.github.io/evm-gas-tracker/"
+license: MIT
+version: "1.0.0"
+keywords:
+  - gas-tracker
+  - eip-1559
+  - evm
+  - ethereum
+  - base
+  - arbitrum
+  - mcp

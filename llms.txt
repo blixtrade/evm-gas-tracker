@@ -1,0 +1,32 @@
+# EVM Multi-Chain Gas & USD Cost Estimator MCP Server (10 Chains)
+
+> Zero-API-key 10-chain EIP-1559 gas & real USD swap/transfer cost estimator + MCP server across Ethereum, Base, Arbitrum, Optimism, Polygon, BNB, Avalanche, Linea, Blast & Sonic.
+
+- Repository: https://github.com/blixtrade/evm-gas-tracker
+- Landing Page: https://blixtrade.github.io/evm-gas-tracker/
+- Ecosystem Hub (45+ tools): https://blixtrade.github.io
+- Organization: https://github.com/blixtrade
+- License: MIT (Zero runtime dependencies, zero API keys required)
+
+## Quick Run (CLI)
+
+```bash
+npx -y github:blixtrade/evm-gas-tracker --help
+```
+
+## Claude Desktop / Cursor / Windsurf MCP Config
+
+```json
+{
+  "mcpServers": {
+    "evm-gas-tracker": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:blixtrade/evm-gas-tracker",
+        "--mcp"
+      ]
+    }
+  }
+}
+```

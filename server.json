@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.blixtrade/evm-gas-tracker",
+  "title": "EVM Multi-Chain Gas & USD Cost Estimator MCP Server (10 Chains)",
+  "description": "Zero-API-key 10-chain EIP-1559 gas & real USD swap/transfer cost estimator + MCP server across Ethereum, Base, Arbitrum, Optimism, Polygon, BNB, Avalanche, Linea, Blast & Sonic.",
+  "version": "1.0.0",
+  "websiteUrl": "https://blixtrade.github.io/evm-gas-tracker/",
+  "repository": {
+    "url": "https://github.com/blixtrade/evm-gas-tracker",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "evm-gas-tracker",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
