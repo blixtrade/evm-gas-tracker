@@ -1,0 +1,17 @@
+{
+  "name": "evm-gas-tracker",
+  "version": "1.0.0",
+  "description": "Zero-dependency, zero-API-key multi-chain EVM EIP-1559 gas & USD tx cost tracker + MCP server across 10 chains: Ethereum, Base, Arbitrum, Optimism, Polygon, BNB, Avalanche, Linea, Blast & Sonic.",
+  "type": "module",
+  "bin": { "evm-gas-tracker": "bin/evm-gas.js", "evm-gas": "bin/evm-gas.js" },
+  "scripts": { "start": "node bin/evm-gas.js", "mcp": "node bin/evm-gas.js --mcp", "test": "node --test" },
+  "engines": { "node": ">=22" },
+  "keywords": ["ethereum", "gas", "eip-1559", "base", "arbitrum", "optimism", "polygon", "bsc", "evm", "mcp", "mcp-server", "cli", "defi"],
+  "homepage": "https://blixtrade.github.io/",
+  "repository": { "type": "git", "url": "git+https://github.com/blixtrade/evm-gas-tracker.git" },
+  "license": "MIT",
+  "files": ["bin", "lib", "index.js", "index.d.ts"],
+  "main": "./index.js",
+  "exports": { "types": "./index.d.ts", "import": "./index.js" },
+  "types": "./index.d.ts"
+}
