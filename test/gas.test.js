@@ -37,9 +37,43 @@ test("computeGasReport computes EIP-1559 Gwei tiers and USD costs accurately", (
   assert.ok(custom.usd > 0);
 });
 
+test("CLI rejects invalid gas options before calling either API", async () => {
+  const unexpected = () => assert.fail("unexpected gas request");
+  const api = { getGas: unexpected, getAllGas: unexpected };
+  for (const [flag, error, invalid] of [
+    ["--gas-units", /--gas-units.*positive integer/, ["0", "1.5", "1.00000000000000001", "9007199254740993"]],
+    ["--alert-below", /--alert-below.*finite.*0/, ["-1e-400"]],
+  ]) {
+    await assert.rejects(run([flag], { api }), error);
+    await assert.rejects(run([flag, "--json"], { api }), error);
+    for (const value of ["", " ", "nope", "NaN", "Infinity", "-1", ...invalid]) {
+      await assert.rejects(run([flag, value], { api }), error);
+      await assert.rejects(run(["--all", `${flag}=${value}`], { api }), error);
+    }
+  }
+});
+
+function baseReport() {
+  return computeGasReport({ chain: CHAINS.base, gasPriceHex: "0x5f5e100", nativeUsd: 3000 });
+}
+
+test("CLI accepts custom gas units and zero or fractional alert thresholds", async () => {
+  const api = { getGas: async () => baseReport() };
+  let code = 0;
+  const options = { api, log: () => {}, setExitCode: (c) => { code = c; } };
+  const [estimate] = await run(["--gas-units=21000"], options);
+  assert.equal(estimate.gasUnits, 21000);
+  for (const zero of ["0", "-0", "0.0"]) {
+    await run(["--alert-below", zero], options);
+    assert.equal(code, 0);
+  }
+  await run(["--alert-below=0.5"], options);
+  assert.equal(code, 2);
+});
+
 test("CLI flags, --alert-below, Markdown, CSV, and MCP work offline", async () => {
   assert.match(execFileSync(process.execPath, [bin, "--version"], { encoding: "utf8" }).trim(), /^\d+\.\d+\.\d+$/);
-  const fakeRep = computeGasReport({ chain: CHAINS.base, gasPriceHex: "0x5f5e100", nativeUsd: 3000 });
+  const fakeRep = baseReport();
   const fakeApi = { getGas: async () => fakeRep, getAllGas: async () => [fakeRep] };
   let code = 0;
   const out = [];
