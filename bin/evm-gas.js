@@ -14,8 +14,8 @@ Usage:
 
 Options:
   --all                 Compare all 10 EVM chains side-by-side (sorted cheapest swap first)
-  --gas-units <n>       Estimate a custom gas limit (default shows 21k / 65k / 185k / 150k)
-  --alert-below <gwei>  Exit code 2 if effective Gwei <= threshold (for batch-tx automation)
+  --gas-units <n>       Estimate a custom gas limit (positive integer, default shows 21k / 65k / 185k / 150k)
+  --alert-below <gwei>  Exit code 2 if effective Gwei <= threshold (finite number >= 0)
   --rpc <url>           Custom RPC URL override
   --json / --csv / --md Output format
   --mcp                 Start zero-key MCP stdio server for Claude Desktop / Cursor
@@ -98,6 +98,26 @@ export function buildMcpTools(api = { getGas, getAllGas }) {
   ];
 }
 
+function parseGasUnits(value) {
+  if (value === undefined) return undefined;
+  const units = Number(value);
+  if (!/^\+?\d+$/.test(String(value).trim()) || !Number.isSafeInteger(units) || units <= 0) {
+    throw new Error("--gas-units must be a positive integer within the safe integer range");
+  }
+  return units;
+}
+
+function parseThreshold(value) {
+  if (value === undefined) return undefined;
+  const threshold = typeof value === "string" && value.trim() ? Number(value) : NaN;
+  // A tiny negative value can underflow to -0. Only a zero mantissa is a real zero.
+  const underflow = Object.is(threshold, -0) && /[1-9]/.test(value.split(/[eE]/)[0]);
+  if (!Number.isFinite(threshold) || threshold < 0 || underflow) {
+    throw new Error("--alert-below must be a finite number >= 0");
+  }
+  return threshold;
+}
+
 export async function run(argv, { api = { getGas, getAllGas }, log = console.log, exit = process.exit, setExitCode = (c) => { process.exitCode = c; }, mcpStarter = startMcpServer } = {}) {
   const args = parseArgs(argv);
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
@@ -105,9 +125,11 @@ export async function run(argv, { api = { getGas, getAllGas }, log = console.log
   if (args.mcp) { mcpStarter({ serverInfo: { name: "evm-gas-tracker", version: pkg.version }, tools: buildMcpTools(api) }); return []; }
   if (args.help) { log(HELP); exit(0); return []; }
 
+  const gasUnits = parseGasUnits(args["gas-units"]);
+  const threshold = parseThreshold(args["alert-below"]);
   const rows = args.all ? await api.getAllGas() : [await api.getGas(args._[0] || "ethereum", { rpcUrl: args.rpc })];
-  if (args["gas-units"] && rows.length === 1) {
-    const est = estimateCost(rows[0], Number(args["gas-units"]));
+  if (gasUnits !== undefined && rows.length === 1) {
+    const est = estimateCost(rows[0], gasUnits);
     if (args.json) log(JSON.stringify(est, null, 2));
     else log(`${rows[0].chainName} (${est.gasUnits} gas @ ${est.maxFeeGwei} Gwei): ${est.nativeAmount} ${est.nativeSymbol} (${fmtUsd(est.usd)})`);
     return [est];
@@ -116,10 +138,7 @@ export async function run(argv, { api = { getGas, getAllGas }, log = console.log
   else if (args.csv) log(toCsv(rows));
   else log(formatTable(rows, Boolean(args.md)));
 
-  if (args["alert-below"] !== undefined) {
-    const thresh = Number(args["alert-below"]);
-    if (Number.isFinite(thresh) && rows.some((r) => r.effectiveGwei <= thresh)) setExitCode(2);
-  }
+  if (threshold !== undefined && rows.some((r) => r.effectiveGwei <= threshold)) setExitCode(2);
   return rows;
 }
 
