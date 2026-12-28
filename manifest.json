@@ -1,0 +1,40 @@
+{
+  "manifest_version": "0.3",
+  "name": "evm-gas-tracker",
+  "display_name": "EVM Multi-Chain Gas Tracker MCP",
+  "version": "1.0.0",
+  "description": "Zero-key 10-chain EVM EIP-1559 gas & live USD transaction cost estimator MCP.",
+  "author": {
+    "name": "Blix Trade",
+    "url": "https://blixvip.com"
+  },
+  "homepage": "https://blixtrade.github.io/evm-gas-tracker/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blixtrade/evm-gas-tracker"
+  },
+  "support": "https://github.com/blixtrade/evm-gas-tracker/issues",
+  "license": "MIT",
+  "keywords": [
+    "crypto",
+    "mcp",
+    "defi",
+    "blixtrade"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "bin/evm-gas.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/evm-gas.js",
+        "--mcp"
+      ]
+    }
+  },
+  "compatibility": {
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
