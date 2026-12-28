@@ -20,12 +20,17 @@
   <b><a href="#-quick-start">⚡ Quick Start</a></b> ·
   <b><a href="#-mcp-server">🤖 MCP Server</a></b> ·
   <b><a href="#-programmatic-api">📦 API</a></b> ·
-  <b><a href="https://blixtrade.github.io">🌐 Live Web Scanner</a></b> ·
+  <b><a href="https://blixtrade.github.io">🌐 Live Web Scanner</a></b> ·  <b><a href="https://memecoinapi.com/?utm_source=github&utm_medium=readme&utm_campaign=evm-gas-tracker">🔌 Memecoin API</a></b> ·
+
   <b><a href="https://github.com/blixtrade">🛠️ All 45+ Tools</a></b>
 </p>
 
 <p align="center">
   <img src="assets/demo.svg" alt="evm-gas-tracker live terminal demo" width="880">
+</p>
+
+<p align="center">
+  <b>Building a bot, scanner, or AI agent?</b> <a href="https://memecoinapi.com/?utm_source=github&utm_medium=readme&utm_campaign=evm-gas-tracker"><b>memecoinapi.com</b></a> gives you 88 hosted Solana, pump.fun &amp; multi-chain endpoints + live WebSocket + hosted MCP. &nbsp;<a href="https://memecoinapi.com/keys?utm_source=github&utm_medium=readme&utm_campaign=evm-gas-tracker"><b>Get an API key &rarr;</b></a>
 </p>
 ---
 
