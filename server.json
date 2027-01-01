@@ -3,7 +3,7 @@
   "name": "io.github.blixtrade/evm-gas-tracker",
   "title": "EVM Multi-Chain Gas & USD Cost Estimator MCP Server (10 Chains)",
   "description": "Zero-key 10-chain EVM EIP-1559 gas & live USD transaction cost estimator MCP.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://blixtrade.github.io/evm-gas-tracker/",
   "repository": {
     "url": "https://github.com/blixtrade/evm-gas-tracker",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "evm-gas-tracker",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

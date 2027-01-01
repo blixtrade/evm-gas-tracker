@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "evm-gas-tracker",
   "display_name": "EVM Multi-Chain Gas Tracker MCP",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-key 10-chain EVM EIP-1559 gas & live USD transaction cost estimator MCP.",
   "author": {
     "name": "Blix Trade",
