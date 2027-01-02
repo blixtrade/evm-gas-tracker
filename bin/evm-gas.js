@@ -19,6 +19,7 @@ Options:
   --rpc <url>           Custom RPC URL override
   --json / --csv / --md Output format
   --mcp                 Start zero-key MCP stdio server for Claude Desktop / Cursor
+  --list-chains         List all supported EVM chains, IDs, native tokens, and aliases (offline)
   --version, -v         Show version
   --help, -h            Show help
 
@@ -27,7 +28,7 @@ Chains: ethereum (eth), base, arbitrum (arb), optimism (op), polygon (pol), bsc 
 
 function parseArgs(argv) {
   const out = { _: [] };
-  const bools = new Set(["all", "json", "csv", "md", "mcp", "help", "version"]);
+  const bools = new Set(["all", "json", "csv", "md", "mcp", "help", "version", "list-chains"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "-h") { out.help = true; continue; }
@@ -124,6 +125,18 @@ export async function run(argv, { api = { getGas, getAllGas }, log = console.log
   if (args.version) { log(pkg.version); return []; }
   if (args.mcp) { mcpStarter({ serverInfo: { name: "evm-gas-tracker", version: pkg.version }, tools: buildMcpTools(api) }); return []; }
   if (args.help) { log(HELP); exit(0); return []; }
+  if (args["list-chains"]) {
+    const chains = Object.values(CHAINS).map((c) => ({ key: c.key, id: c.id, name: c.name, native: c.native, aliases: c.aliases }));
+    if (args.json) log(JSON.stringify(chains, null, 2));
+    else {
+      const rows = chains.map((c) => [c.key, String(c.id), c.native, c.aliases.join(", ")]);
+      const headers = ["CHAIN", "ID", "NATIVE", "ALIASES"];
+      const w = headers.map((h, i) => Math.max(h.length, ...rows.map((r) => r[i].length)));
+      const line = (arr) => arr.map((v, i) => v.padEnd(w[i])).join("  ");
+      log([line(headers), w.map((n) => "-".repeat(n)).join("  "), ...rows.map(line)].join("\n"));
+    }
+    return [];
+  }
 
   const gasUnits = parseGasUnits(args["gas-units"]);
   const threshold = parseThreshold(args["alert-below"]);
