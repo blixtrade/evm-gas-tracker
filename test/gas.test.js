@@ -73,6 +73,9 @@ test("CLI accepts custom gas units and zero or fractional alert thresholds", asy
 
 test("CLI flags, --alert-below, Markdown, CSV, and MCP work offline", async () => {
   assert.match(execFileSync(process.execPath, [bin, "--version"], { encoding: "utf8" }).trim(), /^\d+\.\d+\.\d+$/);
+  const listed = execFileSync(process.execPath, [bin, "--list-chains"], { encoding: "utf8" });
+  assert.match(listed, /ethereum\s+1\s+ETH\s+eth, 1/);
+  assert.match(listed, /sonic\s+146\s+S\s+146/);
   const fakeRep = baseReport();
   const fakeApi = { getGas: async () => fakeRep, getAllGas: async () => [fakeRep] };
   let code = 0;
